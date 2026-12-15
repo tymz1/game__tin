@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<!--
+  Pojedynek Samurajów – projekt semestralny (HTML / CSS / JavaScript)
+  Autor: Tymoteusz Bartoszak, s35439, grupa Gln I.3 32c
+-->
+<html lang="pl">
+  <head>
+    <meta charset="UTF-8" /> <!-- polskie znaki -->
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" /> <!-- poprawne skalowanie na różnych ekranach -->
+    <title>Pojedynek Samurajów</title> <!-- tytuł karty w przeglądarce -->
+
+    <!-- pikselowa czcionka z Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Press+Start+2P&display=swap"
+      rel="stylesheet"
+    />
+
+    <link rel="stylesheet" href="style.css" /> <!-- nasze style -->
+  </head>
+
+  <body>
+    <!-- cały ekran gry; wszystko w środku jest ułożone względem tego kontenera -->
+    <main class="game">
+
+      <!-- ===== HUD – pasek na górze: życie, czas, runda, wygrane ===== -->
+      <header class="hud">
+
+        <!-- lewa strona: gracz 1 (Mack) -->
+        <div class="fighter-info">
+          <div class="health-bar player-bar"> <!-- czerwone tło = stracone życie -->
+            <div id="playerHealth" class="health-fill"></div> <!-- niebieski pasek = aktualne życie, JS zmienia jego szerokość -->
+          </div>
+          <div class="fighter-row">
+            <span id="playerName">MACK</span> <!-- imię -->
+            <span id="playerWins" class="wins"></span> <!-- kwadraciki z wygranymi rundami (dodaje je JS) -->
+          </div>
+        </div>
+
+        <!-- środek: zegar i numer rundy -->
+        <div class="center-info">
+          <div id="timer" class="timer">60</div>
+          <div id="roundInfo" class="round">Runda 1</div>
+        </div>
+
+        <!-- prawa strona: przeciwnik (Kenji) -->
+        <div class="fighter-info">
+          <div class="health-bar enemy-bar">
+            <div id="enemyHealth" class="health-fill"></div>
+          </div>
+          <div class="fighter-row reverse"> <!-- reverse = imię po prawej, kwadraciki po lewej -->
+            <span id="enemyName">KENJI</span>
+            <span id="enemyWins" class="wins"></span>
+          </div>
+        </div>
+      </header>
+
+      <!-- ===== PRZYCISKI DOTYKOWE (widać je tylko na telefonie / tablecie; są przed menu w kodzie, więc menu je zakrywa) ===== -->
+      <div class="touch-controls touch-only">
+        <div class="touch-group">
+          <button class="touch-btn" data-action="left">◀</button> <!-- data-action mówi JS, co robi przycisk -->
+          <button class="touch-btn" data-action="right">▶</button>
+        </div>
+        <button class="touch-btn small" data-action="pause">II</button>
+        <div class="touch-group">
+          <button class="touch-btn" data-action="jump">▲</button>
+          <button class="touch-btn attack" data-action="attack">⚔</button>
+        </div>
+      </div>
+
+      <!-- napis na środku ekranu, np. "Runda 1" albo "Remis" -->
+      <div id="message" class="message hidden"></div>
+
+      <!-- ===== MENU STARTOWE ===== -->
+      <section id="menu" class="overlay">
+        <h1>Pojedynek<br />Samurajów</h1>
+
+        <button id="btnEasy">Gracz vs Bot – łatwy</button>
+        <button id="btnHard">Gracz vs Bot – trudny</button>
+        <button id="btn2p" class="keyboard-only">2 graczy</button> <!-- na telefonie ukryty – drugi gracz potrzebuje klawiatury -->
+
+        <!-- tabelka ze sterowaniem (na telefonie ukryta) -->
+        <table class="controls keyboard-only">
+          <tr><th></th><th>Gracz 1</th><th>Gracz 2</th></tr>
+          <tr><td>Ruch</td><td>A / D</td><td>← / →</td></tr>
+          <tr><td>Skok</td><td>W</td><td>↑</td></tr>
+          <tr><td>Atak</td><td>Spacja</td><td>↓</td></tr>
+        </table>
+
+        <p class="hint keyboard-only">P – pauza &nbsp; H – pokaż hitboxy</p>
+        <p class="hint touch-only">Obróć telefon poziomo</p> <!-- widać tylko na ekranach dotykowych -->
+        <p id="stats" class="hint"></p> <!-- bilans z botem (wpisuje go JS) -->
+      </section>
+
+      <!-- ===== PAUZA ===== (hidden = na start ukryte) -->
+      <section id="pauseScreen" class="overlay hidden">
+        <h2>Pauza</h2>
+        <button id="btnResume">Wznów</button>
+        <button id="btnPauseMenu">Wyjdź do menu</button>
+      </section>
+
+      <!-- ===== KONIEC GRY ===== -->
+      <section id="gameOver" class="overlay hidden">
+        <h2 id="winnerText"></h2> <!-- "MACK wygrywa!" – wpisuje JS -->
+        <button id="btnAgain">Zagraj jeszcze raz</button>
+        <button id="btnMenu">Menu</button>
+      </section>
+
+      <!-- tu rysujemy całą grę (tło, postacie) -->
+      <canvas></canvas>
+    </main>
+
+    <!-- kolejność ma znaczenie: najpierw ustawienia, potem klasy, na końcu sama gra -->
+    <script src="js/config.js"></script> <!-- stałe i dane postaci -->
+    <script src="js/classes.js"></script> <!-- klasy Sprite i Fighter -->
+    <script src="js/bot.js"></script> <!-- klasa Bot -->
+    <script src="js/game.js"></script> <!-- pętla gry, sterowanie, rundy -->
+  </body>
+</html>
